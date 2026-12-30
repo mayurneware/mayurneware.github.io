@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mayur Neware — Software Development Engineer | Java, integrations &amp; applied AI</title>
+  <meta name="description" content="I’m Mayur Neware, a Software Development Engineer in India. Explore five years of insurance engineering, Java and Spring integrations, and the E-Tour booking code.">
+  <meta property="og:title" content="Mayur Neware — Software Development Engineer">
+  <meta property="og:description" content="Java backend systems, insurance integrations and applied AI. See how I handle the last available seat in E-Tour.">
+  <meta name="theme-color" content="#0c0e11">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to profile</a>
+<header>
+  <a class="brand" href="#top" aria-label="Mayur Neware, home"><canvas id="logo" width="180" height="100" aria-hidden="true"></canvas></a>
+  <nav aria-label="Portfolio"><a href="#work">Work</a><a href="#etour">E-Tour</a><a href="#skills">Expertise</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="name">
+    <div class="intro">
+      <p class="eyebrow">Software Development Engineer</p>
+      <h1 id="name">Mayur<br> Neware<span>.</span></h1>
+      <p class="lead">I’ve spent 5+ years building insurance software. I design Java services, connect insurers to partner APIs and explore applied AI through working prototypes.</p>
+      <div class="actions"><a class="button" href="#work">View work</a><a href="https://github.com/mayurneware">GitHub</a><a href="#contact">Contact</a></div>
+    </div>
+    <figure>
+      <canvas id="knot" tabindex="0" role="img" aria-label="Twisted gold wireframe around the MN monogram. Drag or use arrow keys to rotate. Space pauses or resumes motion."></canvas>
+      <figcaption><span>Drag to rotate</span><button id="motion" type="button">Pause</button></figcaption>
+    </figure>
+  </section>
+  <section class="results" aria-label="Career results at Sapiens">
+    <h2>Career results<br>at Sapiens</h2>
+    <p><strong>~20%</strong> higher throughput</p>
+    <p><strong>~15%</strong> lower retrieval overhead with caching</p>
+    <p><strong>85%+</strong> unit test coverage</p>
+  </section>
+  <section class="chapter" id="work">
+    <div><p class="eyebrow">Experience</p><h2>Sapiens<br> Technologies India</h2>
+      <p>Software Development Engineer<br>November 2021 – Present</p>
+      <canvas class="art" id="terrain" width="900" height="490" aria-hidden="true"></canvas>
+    </div>
+    <div class="assignments">
+      <article><p class="meta">Internal assignment · 2025 – Present</p><h3>Presales engineering</h3>
+        <p>When a partner API accepts a payload, the fields still need to mean the same thing to both systems. I validate API contracts and data mappings for Swiss Re COIIN, CatNet, FRISS and Yarowa.</p>
+        <p>I build customer proofs of concept, implement decision rules and automate bulk uploads. I troubleshoot failed integrations, write technical designs, estimate work, review code and mentor junior engineers.</p>
+      </article>
+      <article><p class="meta">UK insurance client · 2024 – 2025</p><h3>Policy and claims integrations</h3>
+        <p>A production issue could start in a REST request or surface later in a Kafka workflow. I used logs, debugging and SQL to trace failures and worked with QA to verify fixes.</p>
+        <p>I built Spring Boot services and Kafka workflows, secured integrations with OAuth 2.0 and SAML, and supported deployments through CI/CD.</p>
+      </article>
+      <article><p class="meta">Indian insurance client · 2021 – 2024</p><h3>Business rules and database performance</h3>
+        <p>Policy and claims screens depended on efficient reads. I tuned Oracle and MySQL queries and optimized Hibernate operations to reduce data access overhead.</p>
+        <p>I implemented business rules in Java, tested changes and worked with QA and business analysts to resolve defects.</p>
+      </article>
+    </div>
+  </section>
+  <section id="etour" class="feature">
+    <div class="travel">
+    <div>
+    <p class="eyebrow">Personal project · Full stack</p>
+    <h2>E-Tour</h2>
+    <p class="lead">Two people want the last seat. How do I make sure only one booking goes through?</p>
+    </div>
+    <canvas class="art" id="globe" width="900" height="520" aria-hidden="true"></canvas>
+    </div>
+    <ol class="flow" aria-label="Application architecture"><li>React</li><li>Spring Boot</li><li>JPA</li><li>MySQL</li></ol>
+    <div class="split">
+      <div>
+        <p>I built E-Tour so people can browse trips and reserve seats. React sends the tour and group size to a Spring Boot API. The server calculates the total from the stored price and guest count.</p>
+        <h3>One transaction per booking</h3>
+        <p>I use a pessimistic write lock on the tour row. The first request checks capacity, deducts seats and saves the booking in one transaction. After it commits, the next request checks the updated count. If there’s no room, the API returns HTTP 409.</p>
+        <h3>What the tests cover</h3>
+        <p>My automated integration tests use H2. They check totals, seat counts, insufficient capacity and identical retries. A retry with the same key and booking details returns the original reference. Concurrent MySQL behavior still needs a separate test.</p>
+        <a href="https://github.com/mayurneware/e-tour">Read the E-Tour source on GitHub</a>
+      </div>
+      <div class="demo" data-step="0">
+        <p class="meta">Local simulation · No network requests</p>
+        <h3>One seat, two requests</h3>
+        <p>Step through two distinct bookings for the same tour. In this example, A gets the lock first.</p>
+        <div class="race" aria-hidden="true"><span>A</span><i></i><b>1 seat</b><i></i><span>B</span></div>
+        <div aria-live="polite" aria-atomic="true">
+          <dl><dt>Seats available</dt><dd id="seats">1</dd><dt>Request A</dt><dd id="first">Ready</dd><dt>Request B</dt><dd id="second">Ready</dd></dl>
+          <p id="status">Both requests want one seat.</p>
+        </div>
+        <div class="actions"><button class="button" id="next">Send both requests</button><button id="reset">Reset</button></div>
+      </div>
+    </div>
+  </section>
+  <section id="skills" class="chapter">
+    <div><p class="eyebrow">Technical skills</p><h2>Expertise</h2>
+      <canvas class="art" id="layers" width="780" height="580" aria-hidden="true"></canvas>
+    </div>
+    <div class="groups">
+      <details open><summary>Java and backend services</summary><p>Java 8, 17 and 21, concurrency, Spring Boot, Spring MVC, WebFlux, Project Reactor, WebClient, Spring Cloud, microservices and Apache Kafka.</p></details>
+      <details><summary>Integration and security</summary><p>REST and SOAP APIs, Apache Camel, Spring Integration, ERP integrations, payment gateways, XML, JSON, Camunda BPM, BPMN 2.0, Spring Security, OAuth 2.0, JWT and SAML.</p></details>
+      <details><summary>Data and web applications</summary><p>SQL, Hibernate, JPA, Oracle, MySQL, PostgreSQL, Redis, MongoDB, Elasticsearch, React, Angular and JSP.</p></details>
+      <details><summary>Cloud, delivery and observability</summary><p>AWS, Azure, GCP, Docker, Kubernetes, Git, Maven, Bash, Jenkins, GitHub Actions and GitLab CI/CD. My production observability work includes log analysis, debugging and SQL diagnostics.</p></details>
+      <details><summary>Testing and technical leadership</summary><p>JUnit 5, Mockito, Cucumber, Testcontainers, SonarQube, integration testing and user acceptance testing. I write technical designs, assess change impact, estimate work, review code and mentor junior engineers.</p></details>
+      <details><summary>Applied AI exploration</summary><p>In hands-on prototypes, I use Spring AI and LangChain4j to connect Java applications to language models. I explore retrieval-augmented generation (RAG), vector retrieval, LLM tool calling, conversation memory, guardrails and agent workflows for policy and claims assistants.</p></details>
+    </div>
+  </section>
+  <section class="chapter education">
+    <h2>Education &amp;<br> recognition</h2>
+    <div><canvas class="art" id="award" width="200" height="200" aria-hidden="true"></canvas><h3>Sapiens STAR Award</h3><p>June 2023</p>
+      <h3>C-DAC PG Diploma in Advanced Computing</h3><p>SM VITA, Mumbai · 2021</p>
+      <h3>B.E. in Electrical and Electronics Engineering</h3><p>Nagpur University · 2019</p></div>
+  </section>
+</main>
+<footer id="contact">
+  <canvas class="art" id="waves" width="1200" height="600" aria-hidden="true"></canvas>
+  <p class="eyebrow">Mayur Neware · India</p>
+  <h2>Get in touch<span>.</span></h2>
+  <a class="email" href="mailto:neware.mayur01@gmail.com">neware.mayur01@gmail.com</a>
+  <div class="actions"><a href="https://www.linkedin.com/in/mayur-neware/">LinkedIn</a><a href="https://github.com/mayurneware">GitHub</a><button id="print">Print profile</button></div>
+</footer>
+</body>
+</html>
